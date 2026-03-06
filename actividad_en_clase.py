@@ -35,7 +35,7 @@ from datetime import datetime
 BD = {}  # "base de datos" en memoria: id -> cuenta (diccionario)
 CONTADOR = 1
 
-
+#Transferido
 def crear_cuenta(titular, saldo_inicial=0):
     global CONTADOR
     if titular == "":
@@ -49,18 +49,18 @@ def crear_cuenta(titular, saldo_inicial=0):
     if saldo_inicial < 0:
         print("Error: el saldo inicial no puede ser negativo")
         return None
-    c = {
+    cuenta = {
         "id": CONTADOR,
         "titular": titular,
         "saldo": saldo_inicial,
         "creada": str(datetime.now()),
     }
-    BD[CONTADOR] = c
+    BD[CONTADOR] = cuenta
     CONTADOR = CONTADOR + 1
-    print("Cuenta creada. ID:", c["id"], "Titular:", c["titular"], "Saldo:", c["saldo"])
-    return c
+    print("Cuenta creada. ID:", cuenta["id"], "Titular:", cuenta["titular"], "Saldo:", cuenta["saldo"])
+    return cuenta
 
-
+#Transferido
 def listar_cuentas():
     if len(BD) == 0:
         print("No hay cuentas registradas.")
@@ -70,7 +70,7 @@ def listar_cuentas():
         c = BD[k]
         print(" - ID:", c["id"], "Titular:", c["titular"], "Saldo:", c["saldo"])
 
-
+#Transferido
 def depositar(id_cuenta, monto):
     if id_cuenta not in BD:
         print("Error: cuenta no existe")
@@ -87,7 +87,7 @@ def depositar(id_cuenta, monto):
     print("Depósito realizado. Nuevo saldo:", BD[id_cuenta]["saldo"])
     return True
 
-
+#Transferido
 def retirar(id_cuenta, monto):
     if id_cuenta not in BD:
         print("Error: cuenta no existe")
@@ -107,7 +107,7 @@ def retirar(id_cuenta, monto):
     print("Retiro realizado. Nuevo saldo:", BD[id_cuenta]["saldo"])
     return True
 
-
+#Transferido
 def buscar_cuenta_por_titular(nombre):
     res = []
     for k in BD:
@@ -115,7 +115,7 @@ def buscar_cuenta_por_titular(nombre):
             res.append(BD[k])
     return res
 
-
+#Transferido
 def menu():
     print("")
     print("===============================================")
