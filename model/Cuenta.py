@@ -6,7 +6,7 @@ class Cuenta:
         self.titular = titular
         self.saldo_inicial = saldo_inicial
 
-    def crear_cuenta(titular, saldo_inicial=0):
+    def crear_cuenta(titular, saldo_inicial):
         global CONTADOR
 
         if titular == "":
